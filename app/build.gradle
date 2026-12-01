@@ -1,0 +1,32 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.dataextract.cleaner'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.dataextract.cleaner"
+        minSdk 29
+        // Deliberately 29: apps targeting 29 can opt into legacy storage
+        // (requestLegacyExternalStorage), which is the only rootless way to
+        // reach other apps' folders on Android 10-12 without extra setup.
+        targetSdk 29
+        versionCode 1
+        versionName "1.0"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
